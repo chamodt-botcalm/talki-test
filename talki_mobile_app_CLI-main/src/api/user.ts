@@ -112,7 +112,6 @@ export async function getUserByUsername(
   return data.data as UserWithBalances;
 }
 
-/** ✅ EXPORT මේ types ටික MessageList / Message_Screen වලට ඕන */
 export type UserListItem = {
   _id: string; // list id
   userid: string; // other user id
@@ -152,7 +151,7 @@ export type ChatListMessage = {
   status?: string;
 };
 
-/** ✅ EXPORT function: getUserList */
+/** EXPORT function: getUserList */
 export async function getUserList(
   userId: string,
 ): Promise<{ users: UserListItem[]; msgs: ChatListMessage[]; totalUnread: number }> {

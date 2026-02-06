@@ -154,7 +154,7 @@ export default function Messages({ myId, otherId }: Props) {
       data={data}
       keyExtractor={(m) => String(m._id)}
       renderItem={renderItem}
-      contentContainerStyle={{ padding: 10, paddingBottom: 100, marginTop: 28 }}
+      contentContainerStyle={{ padding: 10, paddingBottom: 150, marginTop: 28 }}
       refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
     />
   );

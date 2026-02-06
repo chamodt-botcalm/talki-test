@@ -14,7 +14,7 @@ import { Platform } from 'react-native';
 export const API_PORT = 3001;
 
 // 🔥 CHANGE THIS when using a physical phone
-export const REAL_DEVICE_HOST = '10.16.153.227';
+export const REAL_DEVICE_HOST = '10.16.153.35';
 
 const ANDROID_EMULATOR_HOST = '10.0.2.2';
 const IOS_SIMULATOR_HOST = 'localhost';

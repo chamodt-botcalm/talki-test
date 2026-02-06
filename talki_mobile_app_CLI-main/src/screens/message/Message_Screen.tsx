@@ -20,7 +20,7 @@ import type { BackendUser, UserListItem } from '../../api/user';
 import { useChatSelectionStore } from '../../components/MessageList';
 
 type RouteParams = {
-  otherUser?: UserListItem;
+  otherUser?: UserListItem; // passed from MessageList (mobile)
 };
 
 function displayName(u?: Partial<UserListItem>) {
@@ -33,6 +33,7 @@ export default function Message_Screen() {
   const route = useRoute<any>();
   const params = (route.params || {}) as RouteParams;
 
+  // Tablet mode fallback (selected user stored)
   const { selectedUser } = useChatSelectionStore();
 
   const [me, setMe] = useState<BackendUser | null>(null);
@@ -41,7 +42,7 @@ export default function Message_Screen() {
     height: Dimensions.get('window').height,
   });
 
-  // Prefer explicit route params (mobile), fallback to store (tablet)
+  // Prefer explicit route params (mobile), else fallback to store (tablet)
   const other = useMemo<UserListItem | null>(() => {
     return (params.otherUser as UserListItem) || selectedUser || null;
   }, [params.otherUser, selectedUser]);
@@ -120,7 +121,13 @@ export default function Message_Screen() {
               </Pressable>
 
               <View style={{ flexDirection: 'column', alignItems: 'center' }}>
-                <Pressable onPress={() => navigation.navigate(screenMap.infoScreen)}>
+                {/* ✅ FIX: navigate to InfoScreen WITH other user */}
+                <Pressable
+                  onPress={() => {
+                    if (!other) return; // no selected chat
+                    navigation.navigate(screenMap.infoScreen, { user: other });
+                  }}
+                >
                   <Text style={{ color: '#FFFFFF', fontSize: 16 }} numberOfLines={1}>
                     {headerName || 'Chat'}
                   </Text>
@@ -135,11 +142,22 @@ export default function Message_Screen() {
           ) : (
             <>
               <View style={{ flexDirection: 'row', alignItems: 'center', gap: 16 }}>
-                <Pressable onPress={() => navigation.navigate(screenMap.infoScreen)}>
+                <Pressable
+                  onPress={() => {
+                    if (!other) return;
+                    navigation.navigate(screenMap.infoScreen, { user: other });
+                  }}
+                >
                   <Image source={headerImage} style={{ width: 52, height: 52 }} />
                 </Pressable>
+
                 <View style={{ flexDirection: 'column', alignItems: 'flex-start' }}>
-                  <Pressable onPress={() => navigation.navigate(screenMap.infoScreen)}>
+                  <Pressable
+                    onPress={() => {
+                      if (!other) return;
+                      navigation.navigate(screenMap.infoScreen, { user: other });
+                    }}
+                  >
                     <Text style={{ color: '#000000', fontSize: 16 }} numberOfLines={1}>
                       {headerName || 'Chat'}
                     </Text>
@@ -147,6 +165,7 @@ export default function Message_Screen() {
                   </Pressable>
                 </View>
               </View>
+
               <Image
                 source={images.telephone}
                 style={{ width: 17, height: 17, tintColor: '#037EE5' }}
